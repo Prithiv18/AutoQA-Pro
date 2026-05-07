@@ -5,6 +5,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.JavascriptExecutor;
+
 
 import java.time.Duration;
 import java.util.List;
@@ -53,11 +55,20 @@ public class ProductPage {
 
     public void addFirstProductToCart() {
 
-        wait.until(
-                ExpectedConditions.elementToBeClickable(addToCartButton)).click();
+        WebElement addCart = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(addToCartButton));
+
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].scrollIntoView(true);", addCart);
+
+        wait.until(ExpectedConditions.elementToBeClickable(addCart));
+
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].click();", addCart);
 
         wait.until(
-                ExpectedConditions.elementToBeClickable(continueShoppingButton)).click();
+                        ExpectedConditions.elementToBeClickable(continueShoppingButton))
+                .click();
     }
 
     public void openCartPage() {
@@ -65,4 +76,5 @@ public class ProductPage {
         wait.until(
                 ExpectedConditions.elementToBeClickable(cartButton)).click();
     }
+
 }

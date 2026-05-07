@@ -17,7 +17,7 @@ public class CartPage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    By cartItem = By.xpath("//tr[@id='product-1']");
+    By cartItem = By.xpath("//tbody/tr");
     By removeButton = By.xpath("//a[@class='cart_quantity_delete']");
     By emptyCartMessage = By.xpath("//b[contains(text(),'Cart is empty')]");
 
