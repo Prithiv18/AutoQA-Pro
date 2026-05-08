@@ -15,9 +15,13 @@ public class CartTest extends BaseTest {
         CartPage cartPage = new CartPage(driver);
 
         productPage.openProductsPage();
+
         productPage.addFirstProductToCart();
+
         productPage.openCartPage();
 
-        Assert.assertTrue(cartPage.isProductDisplayed());
+        Assert.assertTrue(
+                cartPage.isProductDisplayedInCart()
+        );
     }
 }
