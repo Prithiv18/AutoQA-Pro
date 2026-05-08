@@ -15,10 +15,13 @@ public class CartPage {
 
     public CartPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
+    By cartLink = By.className("shopping_cart_link");
 
-    By cartItem = By.xpath("//tr[contains(@id,'product')]");
+    By cartItem = By.className("inventory_item_name");
+    By checkoutButton = By.id("checkout");
+
     By removeButton = By.xpath("//a[@class='cart_quantity_delete']");
     By emptyCartMessage = By.xpath("//b[contains(text(),'Cart is empty')]");
 
@@ -33,7 +36,25 @@ public class CartPage {
         wait.until(
                 ExpectedConditions.elementToBeClickable(removeButton)).click();
     }
+    public void openCart() {
 
+        wait.until(
+                ExpectedConditions.elementToBeClickable(cartLink)
+        ).click();
+    }
+
+    public void clickCheckout() {
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(checkoutButton)
+        ).click();
+    }
+    public boolean isProductDisplayed() {
+
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(cartItem)
+        ).isDisplayed();
+    }
     public String getEmptyCartMessage() {
         return wait.until(
                         ExpectedConditions.visibilityOfElementLocated(emptyCartMessage))

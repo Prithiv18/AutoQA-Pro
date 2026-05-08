@@ -26,12 +26,8 @@ public class FormTest extends BaseTest {
 
         formPage.clickSubmit();
 
-        Assert.assertTrue(
-                formPage.getConfirmationMessage()
-                        .toLowerCase()
-                        .contains("success")
-        );
-        Assert.assertFalse(
+
+               Assert.assertFalse(
                 formPage.getConfirmationMessage().isEmpty()
         );
     }

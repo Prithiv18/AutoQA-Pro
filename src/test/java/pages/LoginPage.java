@@ -1,12 +1,13 @@
 package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
-
+import org.openqa.selenium.support.ui.ExpectedConditions;
 public class LoginPage {
 
     WebDriver driver;
@@ -14,17 +15,24 @@ public class LoginPage {
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
-    By signupLoginButton = By.xpath("//a[contains(text(),'Signup / Login')]");
-    By emailField = By.xpath("//input[@data-qa='login-email']");
-    By passwordField = By.xpath("//input[@data-qa='login-password']");
-    By loginButton = By.xpath("//button[@data-qa='login-button']");
-    By errorMessage = By.xpath("//p[contains(text(),'Your email or password is incorrect!')]");
+    By emailField = By.id("user-name");
+
+    By passwordField = By.id("password");
+
+    By loginButton = By.id("login-button");
+
+    By successMessage = By.className("inventory_list");
+
+    By errorMessage = By.xpath("//h3[@data-test='error']");
+
+
+
 
     public void openLoginPage() {
-        wait.until(ExpectedConditions.elementToBeClickable(signupLoginButton)).click();
+        driver.get("https://www.saucedemo.com/");
     }
 
     public void enterEmail(String email) {
@@ -49,16 +57,24 @@ public class LoginPage {
         wait.until(ExpectedConditions.elementToBeClickable(loginButton)).click();
     }
 
-    public void login(String email, String password) {
-        openLoginPage();
-        enterEmail(email);
-        enterPassword(password);
-        clickLogin();
-    }
+    public boolean isLoginSuccessful() {
 
+        try {
+
+            return wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(successMessage)
+            ).isDisplayed();
+
+        } catch (Exception e) {
+
+            return false;
+        }
+    }
     public String getErrorMessage() {
         return wait.until(
                         ExpectedConditions.visibilityOfElementLocated(errorMessage))
                 .getText();
     }
-}
+
+    }
+

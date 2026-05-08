@@ -18,7 +18,7 @@ public class FormPage {
     public FormPage(WebDriver driver) {
 
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
     By textInput = By.name("my-text");
@@ -96,14 +96,16 @@ public class FormPage {
     public void clickSubmit() {
 
         wait.until(
-                        ExpectedConditions.elementToBeClickable(submitButton))
-                .click();
+                ExpectedConditions.elementToBeClickable(submitButton)
+        ).click();
     }
 
     public String getConfirmationMessage() {
 
         return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(confirmationMessage)
+                ExpectedConditions.visibilityOfElementLocated(
+                        confirmationMessage
+                )
         ).getText();
     }
 

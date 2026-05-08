@@ -8,20 +8,24 @@ import pages.LoginPage;
 
 public class LoginTest extends BaseTest {
 
-    @DataProvider(name = "loginData")
-    public Object[][] loginData() {
-
-        return new Object[][]{
-                {"valid@gmail.com", "validpassword"},
-                {"invalid@gmail.com", "wrongpassword"}
-        };
-    }
-
-    @Test(dataProvider = "loginData")
-    public void testLogin(String email, String password) {
+    @Test
+    public void testLogin() {
 
         LoginPage loginPage = new LoginPage(driver);
 
-        loginPage.login(email, password);
+        loginPage.openLoginPage();
+
+        loginPage.enterEmail("standard_user");
+
+        loginPage.enterPassword("secret_sauce");
+
+        loginPage.clickLogin();
+
+        Assert.assertTrue(
+                loginPage.isLoginSuccessful()
+        );
+
+
     }
 }
+

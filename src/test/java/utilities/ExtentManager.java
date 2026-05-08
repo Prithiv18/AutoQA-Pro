@@ -7,21 +7,22 @@ public class ExtentManager {
 
     private static ExtentReports extent;
 
-    public static ExtentReports getInstance() {
+    public static ExtentReports getReportInstance() {
 
         if (extent == null) {
 
-            ExtentSparkReporter sparkReporter =
+            ExtentSparkReporter spark =
                     new ExtentSparkReporter("reports/ExtentReport.html");
 
-            sparkReporter.config().setReportName("Automation Test Report");
-            sparkReporter.config().setDocumentTitle("Selenium Framework Report");
+            spark.config().setReportName("Automation Test Report");
+            spark.config().setDocumentTitle("Selenium Framework");
 
             extent = new ExtentReports();
-            extent.attachReporter(sparkReporter);
 
-            extent.setSystemInfo("Framework", "Selenium TestNG");
-            extent.setSystemInfo("Tester", "Prithiv");
+            extent.attachReporter(spark);
+
+            extent.setSystemInfo("Project", "AutoQA-Pro");
+            extent.setSystemInfo("Tester", "Prithiv Raj");
         }
 
         return extent;

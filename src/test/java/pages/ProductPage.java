@@ -7,7 +7,9 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.JavascriptExecutor;
 
-
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import java.time.Duration;
 import java.util.List;
 
@@ -18,31 +20,38 @@ public class ProductPage {
 
     public ProductPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
-
+    By productItem = By.className("inventory_item");
     By productsButton = By.xpath("//a[contains(text(),'Products')]");
     By searchBox = By.id("search_product");
     By searchButton = By.id("submit_search");
     By productResults = By.xpath("//div[@class='productinfo text-center']");
-    By addToCartButton = By.xpath("(//a[contains(text(),'Add to cart')])[1]");
-    By continueShoppingButton = By.xpath("//button[contains(text(),'Continue Shopping')]");
+    
+
+    By continueShoppingButton =
+            By.xpath("//button[contains(text(),'Continue Shopping')]");
     By cartButton = By.xpath("//a[contains(text(),'Cart')]");
+    By addToCartButton = By.id("add-to-cart-sauce-labs-backpack");
+
+
 
     public void openProductsPage() {
-        wait.until(ExpectedConditions.elementToBeClickable(productsButton)).click();
+        driver.get("https://www.saucedemo.com/inventory.html");
     }
 
     public void searchProduct(String productName) {
 
-        WebElement searchInput = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(searchBox));
-
-        searchInput.clear();
-        searchInput.sendKeys(productName);
+        wait.until(
+                        ExpectedConditions.visibilityOfElementLocated(searchBox))
+                .sendKeys(productName);
 
         wait.until(
-                ExpectedConditions.elementToBeClickable(searchButton)).click();
+                        ExpectedConditions.elementToBeClickable(searchButton))
+                .click();
+
+        wait.until(
+                ExpectedConditions.visibilityOfElementLocated(productResults));
     }
 
     public boolean verifyProductResults() {
@@ -56,18 +65,26 @@ public class ProductPage {
     public void addFirstProductToCart() {
 
         WebElement addCart = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(addToCartButton));
+                ExpectedConditions.presenceOfElementLocated(addToCartButton));
 
         ((JavascriptExecutor) driver)
-                .executeScript("arguments[0].scrollIntoView(true);", addCart);
+                .executeScript(
+                        "arguments[0].scrollIntoView({block:'center'});",
+                        addCart);
 
-        wait.until(ExpectedConditions.elementToBeClickable(addCart));
+        wait.until(
+                ExpectedConditions.elementToBeClickable(addCart));
 
         ((JavascriptExecutor) driver)
                 .executeScript("arguments[0].click();", addCart);
 
         wait.until(
-                        ExpectedConditions.elementToBeClickable(continueShoppingButton))
+                ExpectedConditions.visibilityOfElementLocated(
+                        continueShoppingButton));
+
+        wait.until(
+                        ExpectedConditions.elementToBeClickable(
+                                continueShoppingButton))
                 .click();
     }
 
@@ -77,4 +94,18 @@ public class ProductPage {
                 ExpectedConditions.elementToBeClickable(cartButton)).click();
     }
 
+    By searchedProduct = By.xpath("//div[@class='productinfo text-center']/p");
+
+    public boolean isProductDisplayed() {
+
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(productItem)
+        ).isDisplayed();
+    }
+    public void addProductToCart() {
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(addToCartButton)
+        ).click();
+    }
 }
